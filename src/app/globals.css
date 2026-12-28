@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+  --color-canvas: #f4f7f6;
+  --color-ink: #14302f;
+  --color-muted: #536b69;
+  --color-line: #d5dfdd;
+  --color-brand: #0b6b62;
+  --color-brand-dark: #07524b;
+  --color-brand-soft: #dcefeb;
+  --color-amber-soft: #fcefd3;
+  --color-danger: #a52a22;
+  --color-danger-soft: #fbe9e7;
+}
+
+@layer base {
+  body { @apply bg-canvas text-ink antialiased; }
+  h1, h2, h3 { text-wrap: balance; }
+  :focus-visible { outline: 3px solid var(--color-brand); outline-offset: 2px; }
+}
+
+@layer components {
+  .shell { @apply mx-auto w-full max-w-6xl px-4 sm:px-6; }
+  .panel { @apply rounded-xl border border-line bg-white; }
+  .btn, .btn-primary, .btn-secondary { @apply inline-flex min-h-11 cursor-pointer items-center justify-center rounded-lg px-5 py-2 font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-60; }
+  .btn-primary { @apply bg-brand text-white hover:bg-brand-dark; }
+  .btn-secondary { @apply border border-line bg-white text-ink hover:border-brand; }
+  .field { @apply min-h-11 w-full rounded-lg border border-line bg-white px-3 py-2 text-ink; }
+  .alert { @apply rounded-lg bg-danger-soft px-4 py-3 text-danger; }
+}
