@@ -1,0 +1,63 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  student
+  staff
+}
+
+enum SlotAvailability {
+  AVAILABLE
+  BOOKED
+}
+
+enum AppointmentStatus {
+  PENDING
+  CONFIRMED
+  COMPLETED
+}
+
+model User {
+  id           String        @id @default(cuid())
+  username     String        @unique
+  passwordHash String
+  role         Role
+  createdAt    DateTime      @default(now())
+  appointments Appointment[]
+}
+
+model ClinicSlot {
+  id           String           @id @default(cuid())
+  clinicName   String
+  doctorName   String
+  date         DateTime         @db.Date
+  startTime    String           @db.VarChar(5) // HH:mm, clinic local time
+  endTime      String           @db.VarChar(5)
+  availability SlotAvailability @default(AVAILABLE)
+  createdAt    DateTime         @default(now())
+  appointment  Appointment?
+
+  @@unique([doctorName, date, startTime])
+  @@index([date, startTime])
+  @@index([availability])
+}
+
+model Appointment {
+  id           String            @id @default(cuid())
+  userId       String
+  clinicSlotId String            @unique // one appointment per slot, enforced by PostgreSQL
+  status       AppointmentStatus @default(PENDING)
+  createdAt    DateTime          @default(now())
+  updatedAt    DateTime          @updatedAt
+  user         User              @relation(fields: [userId], references: [id], onDelete: Restrict)
+  clinicSlot   ClinicSlot        @relation(fields: [clinicSlotId], references: [id], onDelete: Restrict)
+
+  @@index([userId, createdAt])
+  @@index([status])
+}
