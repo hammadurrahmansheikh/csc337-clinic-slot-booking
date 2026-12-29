@@ -4,6 +4,8 @@ A clinic appointment booking system. Students find an open clinic slot and book 
 
 **Hammad ur Rahman | FA23-BCS-029** | CSC337 Advanced Web Technologies, Lab Final | Variant 3 (Clinic Slot / Appointment)
 
+**Live site:** https://csc337-clinic-slot-booking.vercel.app | **Health check:** https://csc337-clinic-slot-booking.vercel.app/api/health
+
 ## Stack
 
 Next.js (App Router), TypeScript, Tailwind CSS, TanStack Query, NextAuth, PostgreSQL, Prisma, Pino, Jest, React Testing Library and Playwright.

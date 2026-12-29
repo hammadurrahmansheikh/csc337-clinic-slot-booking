@@ -29,8 +29,16 @@ export function LoginForm() {
     if (!username || !password) return setError("Enter your username and password.");
     setError("");
     setPending(true);
-    const result = await signIn("credentials", { username, password, redirect: false }).catch(() => null);
-    if (!result?.ok) {
+    const attempt = () => signIn("credentials", { username, password, redirect: false }).catch(() => null);
+    let result = await attempt();
+    let session = result?.ok ? await getSession() : null;
+    if (result?.ok && !session) {
+      // On a first visit, another tab can replace the CSRF cookie mid-login. NextAuth then
+      // answers "ok" without signing in, so try once more with the settled cookie.
+      result = await attempt();
+      session = result?.ok ? await getSession() : null;
+    }
+    if (!session) {
       setPending(false);
       return setError(
         result?.error === "CredentialsSignin"
@@ -38,8 +46,7 @@ export function LoginForm() {
           : "Login is not available right now. Please try again.",
       );
     }
-    const session = await getSession();
-    const home = session?.user.role === "staff" ? "/staff" : "/dashboard";
+    const home = session.user.role === "staff" ? "/staff" : "/dashboard";
     router.replace(safePath(params.get("callbackUrl")) ?? home);
   }
 

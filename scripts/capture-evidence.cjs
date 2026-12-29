@@ -13,7 +13,7 @@ const [,, B, OUT] = process.argv;
   await p.goto(B+'/resources'); await p.getByRole('banner').getByRole('link',{name:'Log in'}).waitFor(); await shot('03-resources-list');
   const login = async (u) => { await p.goto(B+'/login'); await p.getByLabel('Username').fill(u); await p.getByLabel('Password').fill('pass1234'); await p.getByRole('main').getByRole('button',{name:'Log in'}).click(); await p.getByRole('heading',{name:/dashboard/}).waitFor(); };
   await login('student1');
-  const slots = async()=> (await (await ctx.request.get(B+'/api/v1/resources?available=true&limit=10')).json()).data;
+  const slots = async()=> p.evaluate(async()=>(await (await fetch('/api/v1/resources?available=true&limit=10')).json()).data);
   const s = await slots();
   await p.goto(B+'/resources/'+s[1].id); await p.getByRole('button',{name:'Book appointment'}).waitFor(); await shot('04-slot-details');
   // dashboard form
@@ -26,9 +26,10 @@ const [,, B, OUT] = process.argv;
   await row(s[1].id).waitFor({timeout:800}); console.log('optimistic row shown before response, saving =', await row(s[1].id).getAttribute('data-saving'));
   await p.getByText('Appointment booked with').waitFor(); await p.waitForFunction(id=>document.querySelector(`[data-slot-id="${id}"]`)?.dataset.saving==='false', s[1].id);
   console.log('confirmed row after response'); await shot('06-booking-success');
+  const rival = await ctx.newPage(); await rival.goto(B+'/login');
   // conflict: another request takes the slot while the form still lists it
   await p.getByLabel('Clinic slot').selectOption(s[2].id);
-  console.log('competing booking', (await ctx.request.post(B+'/api/v1/bookings',{data:{clinicSlotId:s[2].id}})).status());
+  console.log('competing booking', await rival.evaluate(async id=>(await fetch('/api/v1/bookings',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({clinicSlotId:id})})).status, s[2].id));
   const before = await p.locator('[data-testid=appointment]').count();
   await p.getByRole('button',{name:'Book appointment'}).click();
   await p.waitForTimeout(300); const during = await p.locator('[data-testid=appointment]').count();
