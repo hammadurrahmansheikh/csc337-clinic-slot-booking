@@ -1,0 +1,4 @@
+HTTP/2 200 
+content-type: application/json
+x-correlation-id: exam-FA23-BCS-029
+{"status":"healthy","uptime":33,"timestamp":"2026-12-29T04:03:37.817Z","dependencies":{"database":"up"}}

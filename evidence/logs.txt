@@ -1,0 +1,6 @@
+{"level":30,"time":"2026-12-29T04:04:48.508Z","service":"clinic-slot-booking","correlationId":"exam-FA23-BCS-029","method":"POST","path":"/api/v1/auth/login","msg":"request received"}
+{"level":30,"time":"2026-12-29T04:04:48.860Z","service":"clinic-slot-booking","correlationId":"exam-FA23-BCS-029","method":"POST","path":"/api/v1/auth/login","userId":"cmy7j5qou00009b7dgapgle1d","role":"student","msg":"login succeeded"}
+{"level":30,"time":"2026-12-29T04:04:48.862Z","service":"clinic-slot-booking","correlationId":"exam-FA23-BCS-029","method":"POST","path":"/api/v1/auth/login","status":200,"durationMs":355,"msg":"request completed"}
+{"level":30,"time":"2026-12-29T04:04:48.877Z","service":"clinic-slot-booking","correlationId":"exam-FA23-BCS-029","method":"GET","path":"/api/health","msg":"request received"}
+{"level":30,"time":"2026-12-29T04:04:48.879Z","service":"clinic-slot-booking","correlationId":"exam-FA23-BCS-029","method":"GET","path":"/api/health","msg":"database check passed"}
+{"level":30,"time":"2026-12-29T04:04:48.879Z","service":"clinic-slot-booking","correlationId":"exam-FA23-BCS-029","method":"GET","path":"/api/health","status":200,"durationMs":2,"msg":"request completed"}
