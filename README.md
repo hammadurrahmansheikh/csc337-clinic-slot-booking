@@ -56,6 +56,6 @@ The end-to-end test books a real slot in the connected database.
 
 ## Deployment
 
-The app runs on Vercel with Neon PostgreSQL. Set `DATABASE_URL`, `DATABASE_URL_UNPOOLED`, `NEXTAUTH_SECRET` and `API_JWT_SECRET` in the Vercel project settings. The `vercel-build` script applies migrations and seeds the database before each build. Seeding again keeps existing data.
+The app runs on Vercel with Neon PostgreSQL. Set `DATABASE_URL`, `DATABASE_URL_UNPOOLED` and `NEXTAUTH_SECRET` in the Vercel project settings. The `vercel-build` script applies migrations and seeds the database before each build. Seeding again keeps existing data.
 
 Rendering choices are explained in [DECISIONS.md](DECISIONS.md). Test, log and screenshot evidence is in [evidence](evidence).

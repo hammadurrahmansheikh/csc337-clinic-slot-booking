@@ -3,8 +3,8 @@ import { jwtVerify, SignJWT } from "jose";
 const ISSUER = "clinic-slot-booking";
 
 function key() {
-  const secret = process.env.API_JWT_SECRET;
-  if (!secret) throw new Error("API_JWT_SECRET is not set");
+  const secret = process.env.NEXTAUTH_SECRET;
+  if (!secret) throw new Error("NEXTAUTH_SECRET is not set");
   return new TextEncoder().encode(secret);
 }
 
